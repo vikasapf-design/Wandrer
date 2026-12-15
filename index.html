@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wandered — Fast Fashion Trends</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #10161F;
+    --ink-soft: #171F2B;
+    --parchment: #EFE9DA;
+    --parchment-dim: #B9B2A1;
+    --gold: #C9A24B;
+    --line: rgba(201, 162, 75, 0.35);
+    --card-bg: #161E2A;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ink);
+    color: var(--parchment);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 4rem;
+  }
+
+  .mark {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    color: var(--gold);
+    margin: 0 0 3.5rem;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(2.2rem, 5.5vw, 3rem);
+    line-height: 1.15;
+    margin: 0 0 1.25rem;
+    color: var(--parchment);
+    max-width: 18ch;
+  }
+
+  .lede {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--parchment-dim);
+    max-width: 54ch;
+    margin: 0 0 3rem;
+  }
+
+  .route {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 3rem 0;
+    width: 100%;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1.6rem;
+  }
+
+  .section-head h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    margin: 0;
+    color: var(--parchment);
+  }
+
+  .section-head span {
+    font-size: 0.85rem;
+    color: var(--parchment-dim);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .card-image {
+    aspect-ratio: 4 / 5;
+    background:
+      repeating-linear-gradient(135deg, rgba(201,162,75,0.08) 0 2px, transparent 2px 14px),
+      linear-gradient(160deg, #1B2533, #10161F);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--parchment-dim);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .card-body {
+    padding: 0.9rem 1rem 1.1rem;
+  }
+
+  .card-body .cat {
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
+    color: var(--gold);
+    margin: 0 0 0.35rem;
+  }
+
+  .card-body .name {
+    font-size: 0.92rem;
+    line-height: 1.4;
+    margin: 0 0 0.6rem;
+    color: var(--parchment);
+  }
+
+  .card-body .shop {
+    display: inline-block;
+    font-size: 0.82rem;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card-body .shop:hover {
+    border-bottom-color: var(--gold);
+  }
+
+  .about h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin: 0 0 1rem;
+    color: var(--parchment);
+  }
+
+  .about p {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--parchment-dim);
+    max-width: 62ch;
+    margin: 0 0 1.1rem;
+  }
+
+  footer {
+    margin-top: 3.5rem;
+    font-size: 0.85rem;
+    color: var(--parchment-dim);
+  }
+
+  footer a {
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  footer a:hover {
+    border-bottom-color: var(--gold);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wrap { animation: rise 0.6s ease-out; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="mark">WANDERED</p>
+
+    <h1>What's trending, before it's everywhere.</h1>
+    <p class="lede">
+      Wandered tracks fast fashion as it moves — the pieces showing up
+      everywhere this week, pulled together so you don't have to dig for them.
+    </p>
+
+    <hr class="route" />
+
+    <div class="section-head">
+      <h2>Trending Picks</h2>
+      <span>Updated weekly</span>
+    </div>
+
+    <div class="grid">
+      <!--
+        PRODUCT CARD TEMPLATE
+        Replace card-image background + the "shop" href with your real
+        Amazon product image/link once you have PA-API access and your
+        Associates tracking ID. Example affiliate link format:
+        https://www.amazon.in/dp/PRODUCTASIN?tag=YOURASSOCIATEID-21
+      -->
+      <div class="card">
+        <div class="card-image">PRODUCT IMAGE</div>
+        <div class="card-body">
+          <p class="cat">Outerwear</p>
+          <p class="name">Oversized Cropped Denim Jacket</p>
+          <a class="shop" href="#" target="_blank" rel="noopener sponsored">Shop on Amazon →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image">PRODUCT IMAGE</div>
+        <div class="card-body">
+          <p class="cat">Footwear</p>
+          <p class="name">Chunky Platform Sneakers</p>
+          <a class="shop" href="#" target="_blank" rel="noopener sponsored">Shop on Amazon →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image">PRODUCT IMAGE</div>
+        <div class="card-body">
+          <p class="cat">Dresses</p>
+          <p class="name">Satin Slip Midi Dress</p>
+          <a class="shop" href="#" target="_blank" rel="noopener sponsored">Shop on Amazon →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image">PRODUCT IMAGE</div>
+        <div class="card-body">
+          <p class="cat">Accessories</p>
+          <p class="name">Mini Quilted Shoulder Bag</p>
+          <a class="shop" href="#" target="_blank" rel="noopener sponsored">Shop on Amazon →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image">PRODUCT IMAGE</div>
+        <div class="card-body">
+          <p class="cat">Knitwear</p>
+          <p class="name">Ribbed Cropped Cardigan</p>
+          <a class="shop" href="#" target="_blank" rel="noopener sponsored">Shop on Amazon →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image">PRODUCT IMAGE</div>
+        <div class="card-body">
+          <p class="cat">Denim</p>
+          <p class="name">Low-Rise Wide Leg Jeans</p>
+          <a class="shop" href="#" target="_blank" rel="noopener sponsored">Shop on Amazon →</a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="route" />
+
+    <div class="about">
+      <h2>What this is</h2>
+      <p>
+        Wandered is a small, independent collection of fast fashion trend
+        picks, shared across Pinterest and other platforms. Some of what we
+        share links to products on Amazon where, if you make a purchase, we
+        may earn a small commission at no extra cost to you.
+      </p>
+      <p>
+        This site exists to describe Wandered and to host our privacy policy.
+      </p>
+    </div>
+
+    <footer>
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </footer>
+  </div>
+</body>
+</html>
